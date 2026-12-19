@@ -1,0 +1,11 @@
+name: wtest2
+on:
+  push:
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo '=== worker test'
+          curl -s -o /tmp/w -w 'HTTP:%{http_code} size:%{size_download}\n' --max-time 25 'https://probe-worker.bqdt60jqrw.workers.dev/'
+          head -c 100 /tmp/w; echo
