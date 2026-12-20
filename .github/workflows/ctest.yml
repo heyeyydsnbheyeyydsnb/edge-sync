@@ -1,0 +1,10 @@
+name: ctest
+on:
+  push:
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -s -o /tmp/o -w 'HTTP:%{http_code} size:%{size_download}\n' --max-time 25 'https://hello.heyesavcdapi.cc.cd/'
+          cat /tmp/o; echo
